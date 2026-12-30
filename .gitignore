@@ -1,6 +1,6 @@
 build/
 build*/
-measurements/
+/measurements/
 .DS_Store
 *.user
 .vs/

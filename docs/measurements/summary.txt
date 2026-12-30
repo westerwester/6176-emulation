@@ -1,0 +1,51 @@
+PASS | Oversampler x1 latency/DC gain | latency 0 samples, peak at +0, DC gain 1.000000000
+PASS | Oversampler x2 latency/DC gain | latency 71 samples, peak at +71, DC gain 1.000000000
+PASS | Oversampler x4 latency/DC gain | latency 77 samples, peak at +77, DC gain 1.000000000
+PASS | Oversampler x8 latency/DC gain | latency 79 samples, peak at +79, DC gain 1.000000000
+PASS | Oversampler x16 latency/DC gain | latency 80 samples, peak at +80, DC gain 1.000000000
+PASS | Oversampling chain passband 20 Hz-20 kHz | max deviation 0.0009 dB (x16)
+PASS | Dry path latency alignment x1 | latency 0, max error 0.00e+00 (mix 0% must be sample-exact)
+PASS | Dry path latency alignment x4 | latency 77, max error 0.00e+00 (mix 0% must be sample-exact)
+PASS | Dry path latency alignment x16 | latency 80, max error 0.00e+00 (mix 0% must be sample-exact)
+PASS | Null test: wet (sections bypassed) vs dry | residual -94.7 dB
+PASS | 610 line response (spec +0/-1 dB) | 20 Hz-20 kHz: -0.43 / +0.00 dB
+PASS | 1176 response (spec +/-1 dB) | 20 Hz-20 kHz: -0.36 / +0.04 dB
+PASS | Full strip response (join, 600R load) | 20 Hz-20 kHz: -0.79 / +0.00 dB
+PASS | Mic input adds ~30 dB over Line (UA 610-B) | mic 2.32 dB vs line -0.06 dB at 1 kHz (mic path +28.3 dB before gain/level)
+PASS | Nominal gain model vs measured (auto-gain basis) | worst error 0.02 dB over 10 random settings
+PASS | EQ low shelf 100 Hz +9 dB plateau | 8.91 dB at 15 Hz
+PASS | EQ low shelf 100 Hz -9 dB plateau | -8.90 dB at 15 Hz
+PASS | EQ high shelf 10 kHz +9 dB (top of band) | 7.71 dB at 18933 Hz
+PASS | EQ 1 kHz untouched by shelves | lo+9: 0.03 dB, hi+9: 0.04 dB at 1041 Hz
+PASS | 610 clean setting THD @ -18 dBFS 1 kHz | 0.1789 %
+PASS | 610 hot drive: 2nd + 3rd harmonics dominant | THD 26.73 %, H2 -26.3 dB, H3 -12.5 dB
+PASS | Gain switch +10 more coloured than 0 (same output) | 0.7552 % vs 0.1789 %
+PASS | 1176 THD with limiting, 1.1 s release (spec <0.5%) | 0.197 %
+PASS | 1176 fastest attack/release distorts bass more | 100 Hz: 2.293 % (7/7) vs 0.235 % (slow release)
+PASS | All-Buttons-In adds distortion | 0.846 % vs 0.337 %
+PASS | 1176 THD @50 Hz, limiting, slow release (spec <0.5%) | 0.320 %
+PASS | Transformer LF saturation (+20 dBu, 610 out) | 20 Hz 0.368 %, 50 Hz 0.025 %, 100 Hz 0.0032 %, 1 kHz 0.00000 %
+PASS | IMD SMPTE (60 Hz + 7 kHz, 4:1) | 610 clean 0.7990 %, 610 hot 95.675 %, 1176 fast 5.106 %
+PASS | IMD CCIF (19 + 20 kHz) | 610 clean 0.1398 %, 610 hot 17.447 %
+PASS | Static ratio 4:1 | measured 4.0:1 (nominal 4:1), threshold ~-34 dBFS
+PASS | Static ratio 8:1 | measured 8.0:1 (nominal 8:1), threshold ~-30 dBFS
+PASS | Static ratio 12:1 | measured 11.2:1 (nominal 12:1), threshold ~-28 dBFS
+PASS | Static ratio 20:1 | measured 16.6:1 (nominal 20:1), threshold ~-26 dBFS
+PASS | Static ratio All | measured 19.3:1 (nominal 16:1), threshold ~-34 dBFS
+PASS | Higher ratio = higher threshold (1176 behaviour) | 4:1 -34, 8:1 -30, 12:1 -28, 20:1 -26 dBFS
+PASS | Attack fastest (spec 20 us) | 62 us to 63% GR (5 kHz burst, GR 12.0 dB)
+PASS | Attack slowest (spec 800 us) | 1042 us to 63% GR
+PASS | Attack mid (knob 4) | 188 us
+PASS | Release fastest (spec 50 ms) | 48 ms to 37% of GR (from 11.9 dB)
+PASS | Release slowest (spec 1100 ms) | 1123 ms to 37% of GR
+PASS | Release mid (knob 4) | 230 ms
+PASS | Programme-dependent release (long sustain recovers slower) | to 20%: 30 ms burst 183 ms, 2 s sustain 268 ms
+PASS | All-Buttons-In: GR overshoot on onset | peak 25.5 dB vs settled 14.4 dB
+PASS | Aliasing vs oversampling, extreme drive | x1 -14.9 dB -> x16 -68.5 dB
+PASS | Aliasing vs oversampling, typical vocal setting | x1 -57.2 dB -> x16 -94.6 dB
+PASS | Stereo link: loud L reduces quiet R | R peak unlinked 0.0779, linked 0.0062
+PASS | L/R component tolerance (dual-mono realism) | L-R difference -46.9 dB re signal
+PASS | All sample rates run (44.1 .. 192 kHz) | 44.1k: -0.14 dB  48.0k: -0.14 dB  88.2k: -0.14 dB  96.0k: -0.14 dB  176.4k: -0.14 dB  192.0k: -0.14 dB  
+PASS | CPU stereo @48 kHz x4 (default) runs faster than real time | 7.9x real time (12.71 % of one core)
+PASS | Stability: 30 s random automation, extreme input | all samples finite, max |out| 461.8
+0 failure(s)
