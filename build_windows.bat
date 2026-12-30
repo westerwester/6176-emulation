@@ -1,9 +1,10 @@
 @echo off
 rem V76 Vintage Channel Strip - local Windows build
-rem Requirements: Visual Studio 2022 (workload "Desktop development with C++"), CMake 3.22+, Git.
+rem Requirements: Visual Studio 2022 or newer (workload "Desktop development with C++"), CMake 3.22+, Git.
 rem JUCE 8.0.9 is downloaded automatically on the first configure.
 
-cmake -B build -G "Visual Studio 17 2022" -A x64
+rem uses the newest Visual Studio installed
+cmake -B build -A x64
 if errorlevel 1 goto :error
 cmake --build build --config Release --parallel
 if errorlevel 1 goto :error
