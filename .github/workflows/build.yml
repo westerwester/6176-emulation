@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write   # lets each build publish its zip to the rolling "latest" release
+
 jobs:
   build:
     name: ${{ matrix.name }}
@@ -62,3 +65,18 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: dist
+
+      - name: Publish to the rolling "latest" release (push to main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          if command -v zip > /dev/null; then zip -qr "../${{ matrix.artifact }}.zip" .; else 7z a -tzip "../${{ matrix.artifact }}.zip" . > /dev/null; fi
+          cd ..
+          gh release view latest -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create latest -R "$GITHUB_REPOSITORY" --prerelease \
+              --title "V76 Vintage Channel Strip - latest build" \
+              --notes "Automatic build from the main branch. Windows: copy the .vst3 folder to C:\\Program Files\\Common Files\\VST3" || true
+          gh release upload latest "${{ matrix.artifact }}.zip" -R "$GITHUB_REPOSITORY" --clobber
